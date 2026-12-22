@@ -8,7 +8,7 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +35,7 @@ jobs:
 
       - name: Render Manim video
         run: |
-          manim -ql internet_explainer.py InternetExplainer
+          manim -qh internet_explainer.py InternetExplainer
           ls -la media/videos/internet_explainer/1080p60/
 
       - name: Upload artifact
