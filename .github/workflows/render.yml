@@ -35,7 +35,6 @@ jobs:
 
       - name: Render Manim video
         run: |
-          cd internet-explainer-2d
           manim -ql internet_explainer.py InternetExplainer
           ls -la media/videos/internet_explainer/1080p60/
 
