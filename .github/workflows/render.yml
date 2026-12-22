@@ -12,19 +12,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Miniconda
-        uses: actions/setup-miniconda@v3
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          environment-name: manim-env
-          activate-environment: manim-env
-          # Once activated, don't re-add to path; just use it
 
-      - name: Install manim from conda-forge
+      - name: Install system dependencies
         run: |
-          cd internet-explainer-2d
-          conda install -c conda-forge manim=0.19.0 -y
-          conda install -c conda-forge ffmpeg -y
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq \
+            texlive-xetex \
+            texlive-fonts-recommended \
+            latexmk \
+            ffmpeg \
+            python3-pip
+
+      - name: Install Manim Community Edition
+        run: |
+          pip install manim==0.19.0
 
       - name: Render Manim video
         run: |
