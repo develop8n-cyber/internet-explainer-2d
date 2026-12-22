@@ -25,7 +25,8 @@ jobs:
             texlive-fonts-recommended \
             latexmk \
             ffmpeg \
-            python3-pip
+            python3-pip \
+            python3-pango
 
       - name: Install Manim Community Edition
         run: |
