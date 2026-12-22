@@ -12,16 +12,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Conda environment
-        uses: conda-inc/miniconda@v24.3.0
+      - name: Set up Miniconda
+        uses: actions/setup-miniconda@v3
         with:
           python-version: "3.11"
-          environment-file: environment.yml
+          environment-name: manim-env
+          activate-environment: manim-env
+          # Once activated, don't re-add to path; just use it
 
-      - name: Install Miniconda and render
+      - name: Install manim from conda-forge
         run: |
           cd internet-explainer-2d
-          # The environment.yml will have manim installed from conda-forge
+          conda install -c conda-forge manim=0.19.0 -y
+          conda install -c conda-forge ffmpeg -y
+
+      - name: Render Manim video
+        run: |
+          cd internet-explainer-2d
           manim -ql internet_explainer.py InternetExplainer
           ls -la media/videos/internet_explainer/1080p60/
 
